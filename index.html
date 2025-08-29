@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Pioneer</title>
+    <style>
+        :root {
+            --primary: #3a506b;
+            --secondary: #5bc0be;
+            --accent: #0b132b;
+            --light: #f0f5f9;
+            --danger: #e63946;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--accent);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .instructions-panel {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .instructions-toggle {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .instructions-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .instructions-content.show {
+            display: block;
+        }
+        
+        .instruction-step {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .game-board {
+                grid-template-columns: 3fr 2fr;
+            }
+        }
+        
+        .portfolio-section, .market-section, .events-section, .education-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-holdings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .asset {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: white;
+            text-align: center;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        
+        .asset:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .asset h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .asset-value {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .asset-risk {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        .risk-low {
+            background-color: #d8f3dc;
+            color: #2d6a4f;
+        }
+        
+        .risk-medium {
+            background-color: #ffe8d6;
+            color: #bc6c25;
+        }
+        
+        .risk-high {
+            background-color: #ffddd2;
+            color: #d62828;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: var(--primary);
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .market-trends {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .market-asset {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        .market-asset-name {
+            font-weight: bold;
+        }
+        
+        .market-trend-up {
+            color: var(--success);
+        }
+        
+        .market-trend-down {
+            color: var(--danger);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .events-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .event {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .event-positive {
+            border-left-color: var(--success);
+        }
+        
+        .event-negative {
+            border-left-color: var(--danger);
+        }
+        
+        .event-neutral {
+            border-left-color: var(--warning);
+        }
+        
+        .education-content {
+            margin-top: 15px;
+        }
+        
+        .concept {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: var(--danger);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .tab.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .chart-container {
+            height: 250px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            width: 30px;
+            background-color: var(--secondary);
+            border-radius: 5px 5px 0 0;
+            transition: height 0.5s;
+        }
+        
+        .buy-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .buy-option {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .buy-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .diversification-meter {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 600px) {
+            .portfolio-holdings {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Portfolio Pioneer</h1>
+            <p>Learn to build and manage your investment portfolio</p>
+        </div>
+        
+        <div class="instructions-panel">
+            <div class="instructions-toggle" id="instructions-toggle">
+                <h2>How to Play</h2>
+                <span id="toggle-icon">▼</span>
+            </div>
+            <div class="instructions-content show" id="instructions-content">
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Build Your Portfolio:</strong> You start with $10,000 cash. Click "Buy Assets" to purchase different investments for your portfolio. Choose from a variety of options with different risk levels.
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Advance Time:</strong> Click "Advance Time" to simulate the passage of 1 year. Your investments will change in value based on market conditions and their risk levels.
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Monitor Markets:</strong> Click "View Market Trends" to see how different asset classes are performing. This can help you make smarter investment decisions.
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Diversify:</strong> Watch your diversification meter and try to build a balanced portfolio across different asset categories to reduce risk.
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Learn:</strong> Use the "Investment Guide" to understand important concepts about investing, risk vs. reward, and diversification.
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">6</div>
+                    <div>
+                        <strong>Watch for Events:</strong> Market events will occur randomly and affect different assets. Pay attention to these events in the Market Events section.
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">7</div>
+                    <div>
+                        <strong>Goal:</strong> Grow your portfolio value while managing risk through smart diversification. Can you outperform the market?
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-board">
+            <div class="main-content">
+                <div class="portfolio-section">
+                    <h2>Your Portfolio</h2>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-value" id="total-value">$10,000</div>
+                            <div class="stat-label">Total Value</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="cash-balance">$10,000</div>
+                            <div class="stat-label">Cash Balance</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="portfolio-growth">0%</div>
+                            <div class="stat-label">Growth</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="year-counter">1</div>
+                            <div class="stat-label">Year</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diversification-meter">
+                        <h3>Portfolio Diversification</h3>
+                        <div class="progress-bar">
+                            <div class="progress" id="diversification-progress" style="width: 0%"></div>
+                        </div>
+                        <p id="diversification-text">Not diversified</p>
+                    </div>
+                    
+                    <h3>Holdings</h3>
+                    <div class="portfolio-holdings" id="portfolio-holdings">
+                        <!-- Portfolio items will be added here by JavaScript -->
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="buy-assets">Buy Assets</button>
+                        <button id="advance-time">Advance Time (1 Year)</button>
+                        <button id="show-market">View Market Trends</button>
+                        <button id="show-education">Investment Guide</button>
+                    </div>
+                </div>
+                
+                <div class="events-section">
+                    <h2>Market Events</h2>
+                    <div class="events-list" id="events-list">
+                        <div class="event event-neutral">
+                            Welcome to Portfolio Pioneer! You start with $10,000 to invest. Make wise choices!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="education-section">
+                    <h2>Investment Concepts</h2>
+                    <div class="tabs">
+                        <div class="tab active" data-tab="basics">Basics</div>
+                        <div class="tab" data-tab="risk">Risk & Return</div>
+                        <div class="tab" data-tab="diversification">Diversification</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="basics-content">
+                        <div class="concept">
+                            <h3>What is Investing?</h3>
+                            <p>Investing means putting your money into assets that can grow in value over time. Unlike saving, investing involves some risk but also the potential for higher returns.</p>
+                        </div>
+                        <div class="concept">
+                            <h3>Types of Investments</h3>
+                            <p>There are many types of investments, including stocks (ownership in companies), bonds (loans to governments or companies), real estate, and more.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="risk-content">
+                        <div class="concept">
+                            <h3>Risk vs. Reward</h3>
+                            <p>Higher risk investments typically offer potential for higher returns, but also greater chance of losses. Lower risk investments usually provide more stable but lower returns.</p>
+                        </div>
+                        <div class="concept">
+                            <h3>Risk Tolerance</h3>
+                            <p>Your risk tolerance depends on your financial goals, time horizon, and comfort with market fluctuations. It's important to understand your own risk tolerance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="diversification-content">
+                        <div class="concept">
+                            <h3>What is Diversification?</h3>
+                            <p>Diversification means spreading your investments across different asset types to reduce risk. It's like not putting all your eggs in one basket.</p>
+                        </div>
+                        <div class="concept">
+                            <h3>Benefits of Diversification</h3>
+                            <p>A well-diversified portfolio can help protect against major losses when one sector of the market performs poorly. Different assets often respond differently to market events.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Buy Assets Modal -->
+    <div class="modal" id="buy-modal">
+        <div class="modal-content">
+            <span class="close" id="close-buy-modal">&times;</span>
+            <h2>Buy Assets</h2>
+            <p>Cash Available: <span id="modal-cash-balance">$10,000</span></p>
+            <p>Click on an asset to purchase it. Each asset costs $1,000.</p>
+            
+            <div class="buy-options" id="buy-options">
+                <!-- Buy options will be added here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Market Trends Modal -->
+    <div class="modal" id="market-modal">
+        <div class="modal-content">
+            <span class="close" id="close-market-modal">&times;</span>
+            <h2>Market Trends</h2>
+            <p>Current market conditions and asset performance. Bars show relative performance.</p>
+            
+            <div class="market-trends" id="market-trends">
+                <!-- Market trends will be added here by JavaScript -->
+            </div>
+            
+            <div class="chart-container" id="chart-container">
+                <!-- Chart bars will be added here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Education Modal -->
+    <div class="modal" id="education-modal">
+        <div class="modal-content">
+            <span class="close" id="close-education-modal">&times;</span>
+            <h2>Investment Guide</h2>
+            
+            <div class="concept">
+                <h3>Getting Started</h3>
+                <p>As a new investor, focus on learning the basics of different asset types and how they work. Start with a mix of lower-risk investments while you learn.</p>
+            </div>
+            
+            <div class="concept">
+                <h3>Asset Types Explained</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Savings Account:</strong> Very safe, but low returns that may barely keep up with inflation.</li>
+                    <li><strong>Government Bonds:</strong> Loans to the government that pay fixed interest. Generally safe investments.</li>
+                    <li><strong>Corporate Bonds:</strong> Loans to companies that pay higher interest than government bonds but with more risk.</li>
+                    <li><strong>Blue Chip Stocks:</strong> Shares in large, established companies. Moderate risk with good potential returns.</li>
+                    <li><strong>Technology Stocks:</strong> Shares in technology companies. Higher volatility but potential for significant growth.</li>
+                    <li><strong>Real Estate Fund:</strong> Investment in property markets, providing rental income and potential appreciation.</li>
+                    <li><strong>Cryptocurrency:</strong> Digital assets with extremely high volatility. Can produce huge gains or losses.</li>
+                    <li><strong>Index Fund:</strong> A collection of stocks that tracks a market index, offering instant diversification.</li>
+                </ul>
+            </div>
+            
+            <div class="concept">
+                <h3>Strategy Tips</h3>
+                <p>Consider these strategies as you build your portfolio:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Start with a mix of assets across different categories</li>
+                    <li>Don't panic sell when markets go down - often they recover</li>
+                    <li>High-risk investments should be balanced with stable ones</li>
+                    <li>Pay attention to market events and their impacts</li>
+                    <li>Regularly review your portfolio and adjust as needed</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Game state
+        const gameState = {
+            cash: 10000,
+            initialValue: 10000,
+            totalValue: 10000,
+            year: 1,
+            portfolio: [],
+            marketTrends: [],
+            events: []
+        };
+        
+        // Asset definitions
+        const assetTypes = [
+            { 
+                id: 'savings', 
+                name: 'Savings Account', 
+                risk: 'low', 
+                minReturn: 1, 
+                maxReturn: 3,
+                price: 1000,
+                category: 'Cash',
+                description: 'Very safe but low returns. Interest rates are generally just above inflation.'
+            },
+            { 
+                id: 'bonds', 
+                name: 'Government Bonds', 
+                risk: 'low', 
+                minReturn: 2, 
+                maxReturn: 5,
+                price: 1000,
+                category: 'Fixed Income',
+                description: 'Loans to the government that pay fixed interest. Safe but modest returns.'
+            },
+            { 
+                id: 'corpBonds', 
+                name: 'Corporate Bonds', 
+                risk: 'medium', 
+                minReturn: 3, 
+                maxReturn: 7,
+                price: 1000,
+                category: 'Fixed Income',
+                description: 'Loans to companies that pay higher interest than government bonds but with more risk.'
+            },
+            { 
+                id: 'bluechip', 
+                name: 'Blue Chip Stocks', 
+                risk: 'medium', 
+                minReturn: -5, 
+                maxReturn: 15,
+                price: 1000,
+                category: 'Stocks',
+                description: 'Shares in large, established companies. Moderate risk with good potential returns.'
+            },
+            { 
+                id: 'tech', 
+                name: 'Technology Stocks', 
+                risk: 'high', 
+                minReturn: -15, 
+                maxReturn: 30,
+                price: 1000,
+                category: 'Stocks',
+                description: 'Shares in technology companies. Higher volatility but potential for significant growth.'
+            },
+            { 
+                id: 'realestate', 
+                name: 'Real Estate Fund', 
+                risk: 'medium', 
+                minReturn: -8, 
+                maxReturn: 12,
+                price: 1000,
+                category: 'Alternative',
+                description: 'Investment in property and real estate. Provides rental income and potential appreciation.'
+            },
+            { 
+                id: 'crypto', 
+                name: 'Cryptocurrency', 
+                risk: 'high', 
+                minReturn: -30, 
+                maxReturn: 50,
+                price: 1000,
+                category: 'Alternative',
+                description: 'Digital assets with extremely high volatility. Potential for huge gains or losses.'
+            },
+            { 
+                id: 'indexfund', 
+                name: 'Index Fund', 
+                risk: 'medium', 
+                minReturn: -10, 
+                maxReturn: 15,
+                price: 1000,
+                category: 'Funds',
+                description: 'Tracks a market index, offering instant diversification across many companies.'
+            }
+        ];
+        
+        // Market events
+        const marketEvents = [
+            {
+                type: 'positive',
+                text: 'Economic growth exceeds expectations! Stock markets rally.',
+                effects: { stocks: 10, tech: 15, bonds: 2 }
+            },
+            {
+                type: 'negative',
+                text: 'Recession fears grip markets. Stocks decline while bonds hold steady.',
+                effects: { stocks: -15, tech: -20, bonds: 5 }
+            },
+            {
+                type: 'neutral',
+                text: 'Central bank keeps interest rates unchanged. Markets show mixed reaction.',
+                effects: { bonds: -2, savings: 1 }
+            },
+            {
+                type: 'positive',
+                text: 'New technology breakthrough announced! Tech stocks soar.',
+                effects: { tech: 25 }
+            },
+            {
+                type: 'negative',
+                text: 'Tech bubble concerns arise. Technology stocks face selling pressure.',
+                effects: { tech: -15 }
+            },
+            {
+                type: 'positive',
+                text: 'Housing market shows strong growth. Real estate investments appreciate.',
+                effects: { realestate: 10 }
+            },
+            {
+                type: 'negative',
+                text: 'Property market cools down. Real estate values decrease slightly.',
+                effects: { realestate: -8 }
+            },
+            {
+                type: 'positive',
+                text: 'Cryptocurrency adoption increases. Digital asset values rise sharply.',
+                effects: { crypto: 40 }
+            },
+            {
+                type: 'negative',
+                text: 'Regulatory concerns hit cryptocurrency markets. Prices plummet.',
+                effects: { crypto: -35 }
+            },
+            {
+                type: 'neutral',
+                text: 'Inflation rises slightly. Cash holdings lose purchasing power.',
+                effects: { savings: -1 }
+            },
+            {
+                type: 'positive',
+                text: 'Corporate earnings exceed analysts\' expectations. Stock markets rally.',
+                effects: { bluechip: 12, tech: 8 }
+            },
+            {
+                type: 'negative',
+                text: 'Major company announces disappointing results. Markets decline.',
+                effects: { bluechip: -10, indexfund: -5 }
+            }
+        ];
+        
+        // DOM Elements
+        const totalValueEl = document.getElementById('total-value');
+        const cashBalanceEl = document.getElementById('cash-balance');
+        const portfolioGrowthEl = document.getElementById('portfolio-growth');
+        const yearCounterEl = document.getElementById('year-counter');
+        const portfolioHoldingsEl = document.getElementById('portfolio-holdings');
+        const eventsListEl = document.getElementById('events-list');
+        const diversificationProgressEl = document.getElementById('diversification-progress');
+        const diversificationTextEl = document.getElementById('diversification-text');
+        const instructionsToggle = document.getElementById('instructions-toggle');
+        const instructionsContent = document.getElementById('instructions-content');
+        const toggleIcon = document.getElementById('toggle-icon');
+        
+        // Buttons
+        const buyAssetsBtn = document.getElementById('buy-assets');
+        const advanceTimeBtn = document.getElementById('advance-time');
+        const showMarketBtn = document.getElementById('show-market');
+        const showEducationBtn = document.getElementById('show-education');
+        
+        // Modals
+        const buyModal = document.getElementById('buy-modal');
+        const marketModal = document.getElementById('market-modal');
+        const educationModal = document.getElementById('education-modal');
+        const closeBuyModal = document.getElementById('close-buy-modal');
+        const closeMarketModal = document.getElementById('close-market-modal');
+        const closeEducationModal = document.getElementById('close-education-modal');
+        const modalCashBalance = document.getElementById('modal-cash-balance');
+        const buyOptionsEl = document.getElementById('buy-options');
+        const marketTrendsEl = document.getElementById('market-trends');
+        const chartContainerEl = document.getElementById('chart-container');
+        
+        // Tabs
+        const tabs = document.querySelectorAll('.tab');
+        
+        // Initialize the game
+        function initGame() {
+            updateUI();
+            setupEventListeners();
+            initializeMarketTrends();
+            addEvent({
+                type: 'neutral',
+                text: 'Welcome to Portfolio Pioneer! You start with $10,000 to invest. Make wise choices!'
+            });
+        }
+        
+        // Update UI elements
+        function updateUI() {
+            // Calculate total portfolio value
+            gameState.totalValue = gameState.cash + gameState.portfolio.reduce((total, asset) => total + asset.value, 0);
+            
+            // Update display elements
+            totalValueEl.textContent = formatCurrency(gameState.totalValue);
+            cashBalanceEl.textContent = formatCurrency(gameState.cash);
+            modalCashBalance.textContent = formatCurrency(gameState.cash);
+            yearCounterEl.textContent = gameState.year;
+            
+            // Calculate growth percentage
+            const growthPercent = ((gameState.totalValue - gameState.initialValue) / gameState.initialValue) * 100;
+            portfolioGrowthEl.textContent = `${growthPercent.toFixed(1)}%`;
+            portfolioGrowthEl.style.color = growthPercent >= 0 ? 'var(--success)' : 'var(--danger)';
+            
+            // Update portfolio holdings display
+            updatePortfolioDisplay();
+            
+            // Update diversification meter
+            updateDiversificationMeter();
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            buyAssetsBtn.addEventListener('click', openBuyModal);
+            advanceTimeBtn.addEventListener('click', advanceTime);
+            showMarketBtn.addEventListener('click', openMarketModal);
+            showEducationBtn.addEventListener('click', () => educationModal.style.display = 'flex');
+            
+            closeBuyModal.addEventListener('click', () => buyModal.style.display = 'none');
+            closeMarketModal.addEventListener('click', () => marketModal.style.display = 'none');
+            closeEducationModal.addEventListener('click', () => educationModal.style.display = 'none');
+            
+            instructionsToggle.addEventListener('click', () => {
+                instructionsContent.classList.toggle('show');
+                toggleIcon.textContent = instructionsContent.classList.contains('show') ? '▼' : '▶';
+            });
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Hide all tab content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Show the relevant content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-content`).classList.add('active');
+                });
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === buyModal) {
+                    buyModal.style.display = 'none';
+                }
+                if (event.target === marketModal) {
+                    marketModal.style.display = 'none';
+                }
+                if (event.target === educationModal) {
+                    educationModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Initialize market trends
+        function initializeMarketTrends() {
+            gameState.marketTrends = assetTypes.map(asset => {
+                return {
+                    id: asset.id,
+                    name: asset.name,
+                    trend: getRandomNumber(-3, 5),
+                    history: [0]
+                };
+            });
+        }
+        
+        // Update market trends
+        function updateMarketTrends() {
+            // Regular market movement
+            gameState.marketTrends.forEach(asset => {
+                const assetType = assetTypes.find(a => a.id === asset.id);
+                const volatility = assetType.risk === 'high' ? 10 : assetType.risk === 'medium' ? 5 : 2;
+                asset.trend = Math.max(-10, Math.min(10, asset.trend + getRandomNumber(-volatility, volatility)));
+                asset.history.push(asset.history[asset.history.length - 1] + asset.trend);
+            });
+            
+            // Apply any market events
+            if (Math.random() < 0.7) { // 70% chance of an event each year
+                const event = marketEvents[Math.floor(Math.random() * marketEvents.length)];
+                addEvent(event);
+                
+                // Apply event effects
+                if (event.effects) {
+                    Object.keys(event.effects).forEach(assetId => {
+                        const asset = gameState.marketTrends.find(a => a.id === assetId || getAssetCategory(a.id) === assetId);
+                        if (asset) {
+                            asset.trend += event.effects[assetId];
+                            asset.history[asset.history.length - 1] += event.effects[assetId];
+                        }
+                    });
+                }
+            }
+        }
+        
+        // Get asset category
+        function getAssetCategory(assetId) {
+            const asset = assetTypes.find(a => a.id === assetId);
+            if (asset) {
+                if (asset.id === 'bluechip' || asset.id === 'tech') return 'stocks';
+                if (asset.id === 'bonds' || asset.id === 'corpBonds') return 'bonds';
+                if (asset.id === 'savings') return 'savings';
+                if (asset.id === 'realestate') return 'realestate';
+                if (asset.id === 'crypto') return 'crypto';
+                if (asset.id === 'indexfund') return 'indexfund';
+            }
+            return '';
+        }
+        
+        // Update portfolio assets based on market trends
+        function updatePortfolioAssets() {
+            gameState.portfolio.forEach(asset => {
+                const marketAsset = gameState.marketTrends.find(a => a.id === asset.id);
+                const assetType = assetTypes.find(a => a.id === asset.id);
+                
+                // Apply market trend + some randomness based on risk
+                let changePercent = marketAsset.trend;
+                if (assetType.risk === 'high') {
+                    changePercent += getRandomNumber(-10, 10);
+                } else if (assetType.risk === 'medium') {
+                    changePercent += getRandomNumber(-5, 5);
+                } else {
+                    changePercent += getRandomNumber(-2, 2);
+                }
+                
+                // Ensure returns stay within the defined range for this asset type
+                const minChangePercent = assetType.minReturn;
+                const maxChangePercent = assetType.maxReturn;
+                changePercent = Math.max(minChangePercent, Math.min(maxChangePercent, changePercent));
+                
+                // Apply the change
+                const changeAmount = asset.value * (changePercent / 100);
+                asset.value += changeAmount;
+                asset.returns.push(changePercent);
+                
+                // Update overall asset history
+                asset.history.push(asset.value);
+            });
+        }
+        
+        // Open buy modal
+        function openBuyModal() {
+            modalCashBalance.textContent = formatCurrency(gameState.cash);
+            buyOptionsEl.innerHTML = '';
+            
+            assetTypes.forEach(asset => {
+                const alreadyOwned = gameState.portfolio.some(p => p.id === asset.id);
+                
+                const buyOption = document.createElement('div');
+                buyOption.className = 'buy-option';
+                buyOption.innerHTML = `
+                    <h3>${asset.name}</h3>
+                    <p class="asset-risk risk-${asset.risk}">${capitalizeFirstLetter(asset.risk)} Risk</p>
+                    <p>Price: $${asset.price}</p>
+                    <p>${alreadyOwned ? 'You own this asset' : ''}</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">${asset.description}</p>
+                `;
+                
+                buyOption.addEventListener('click', () => {
+                    buyAsset(asset);
+                });
+                
+                buyOptionsEl.appendChild(buyOption);
+            });
+            
+            buyModal.style.display = 'flex';
+        }
+        
+        // Open market modal
+        function openMarketModal() {
+            marketTrendsEl.innerHTML = '';
+            chartContainerEl.innerHTML = '';
+            
+            // Add market trends
+            gameState.marketTrends.forEach((asset, index) => {
+                const marketAsset = document.createElement('div');
+                marketAsset.className = 'market-asset';
+                
+                const trendClass = asset.trend > 0 ? 'market-trend-up' : asset.trend < 0 ? 'market-trend-down' : '';
+                const trendSymbol = asset.trend > 0 ? '▲' : asset.trend < 0 ? '▼' : '►';
+                
+                marketAsset.innerHTML = `
+                    <span class="market-asset-name">${asset.name}</span>
+                    <span class="${trendClass}">${trendSymbol} ${Math.abs(asset.trend).toFixed(1)}%</span>
+                `;
+                
+                marketTrendsEl.appendChild(marketAsset);
+                
+                // Add chart bar if we have history
+                if (asset.history.length > 1) {
+                    const maxValue = Math.max(...gameState.marketTrends.map(a => Math.max(...a.history)));
+                    const minValue = Math.min(...gameState.marketTrends.map(a => Math.min(...a.history)));
+                    const range = maxValue - minValue;
+                    
+                    const barHeight = ((asset.history[asset.history.length - 1] - minValue) / range) * 200;
+                    const barPosition = (index / gameState.marketTrends.length) * 100;
+                    
+                    const chartBar = document.createElement('div');
+                    chartBar.className = 'chart-bar';
+                    chartBar.style.height = `${barHeight}px`;
+                    chartBar.style.left = `${barPosition}%`;
+                    chartBar.style.backgroundColor = asset.trend >= 0 ? 'var(--success)' : 'var(--danger)';
+                    
+                    chartBar.title = `${asset.name}: ${asset.history[asset.history.length - 1].toFixed(1)}%`;
+                    
+                    chartContainerEl.appendChild(chartBar);
+                }
+            });
+            
+            marketModal.style.display = 'flex';
+        }
+        
+        // Buy an asset
+        function buyAsset(asset) {
+            if (gameState.cash >= asset.price) {
+                // Check if we already own this asset
+                const existingAsset = gameState.portfolio.find(p => p.id === asset.id);
+                
+                if (existingAsset) {
+                    // Add to existing asset
+                    existingAsset.value += asset.price;
+                    existingAsset.units += 1;
+                } else {
+                    // Create new asset
+                    gameState.portfolio.push({
+                        id: asset.id,
+                        name: asset.name,
+                        value: asset.price,
+                        units: 1,
+                        risk: asset.risk,
+                        returns: [0],
+                        history: [asset.price]
+                    });
+                }
+                
+                // Deduct cost from cash
+                gameState.cash -= asset.price;
+                
+                addEvent({
+                    type: 'neutral',
+                    text: `You purchased ${asset.name} for ${formatCurrency(asset.price)}.`
+                });
+                
+                updateUI();
+                buyModal.style.display = 'none';
+            } else {
+                alert("You don't have enough cash to buy this asset!");
+            }
+        }
+        
+        // Advance time by one year
+        function advanceTime() {
+            gameState.year++;
+            
+            // Update market trends
+            updateMarketTrends();
+            
+            // Update portfolio assets
+            updatePortfolioAssets();
+            
+            // Update UI
+            updateUI();
+            
+            // Check for special milestones
+            checkMilestones();
+        }
+        
+        // Update portfolio display
+        function updatePortfolioDisplay() {
+            portfolioHoldingsEl.innerHTML = '';
+            
+            if (gameState.portfolio.length === 0) {
+                const emptyPortfolio = document.createElement('p');
+                emptyPortfolio.textContent = 'Your portfolio is empty. Start investing by clicking "Buy Assets".';
+                portfolioHoldingsEl.appendChild(emptyPortfolio);
+                return;
+            }
+            
+            gameState.portfolio.forEach(asset => {
+                const assetEl = document.createElement('div');
+                assetEl.className = 'asset';
+                
+                // Calculate annual return (if we have history)
+                let returnText = '';
+                if (asset.returns.length > 0) {
+                    const latestReturn = asset.returns[asset.returns.length - 1];
+                    const returnClass = latestReturn >= 0 ? 'market-trend-up' : 'market-trend-down';
+                    const returnSymbol = latestReturn >= 0 ? '▲' : '▼';
+                    returnText = `<span class="${returnClass}">${returnSymbol} ${Math.abs(latestReturn).toFixed(1)}%</span>`;
+                }
+                
+                assetEl.innerHTML = `
+                    <h4>${asset.name}</h4>
+                    <div class="asset-value">${formatCurrency(asset.value)}</div>
+                    <div>Units: ${asset.units}</div>
+                    ${returnText}
+                    <div class="asset-risk risk-${asset.risk}">${capitalizeFirstLetter(asset.risk)} Risk</div>
+                `;
+                
+                portfolioHoldingsEl.appendChild(assetEl);
+            });
+        }
+        
+        // Update diversification meter
+        function updateDiversificationMeter() {
+            // Count unique asset categories
+            const categories = new Set();
+            gameState.portfolio.forEach(asset => {
+                const assetType = assetTypes.find(a => a.id === asset.id);
+                if (assetType) {
+                    categories.add(assetType.category);
+                }
+            });
+            
+            // Calculate diversification score (0-100%)
+            const totalCategories = new Set(assetTypes.map(a => a.category)).size;
+            const diversificationScore = (categories.size / totalCategories) * 100;
+            
+            // Update UI
+            diversificationProgressEl.style.width = `${diversificationScore}%`;
+            
+            let diversificationText = 'Not diversified';
+            if (diversificationScore >= 80) {
+                diversificationText = 'Excellent diversification';
+                diversificationProgressEl.style.backgroundColor = 'var(--success)';
+            } else if (diversificationScore >= 60) {
+                diversificationText = 'Good diversification';
+                diversificationProgressEl.style.backgroundColor = 'var(--secondary)';
+            } else if (diversificationScore >= 40) {
+                diversificationText = 'Moderate diversification';
+                diversificationProgressEl.style.backgroundColor = 'var(--warning)';
+            } else if (diversificationScore > 0) {
+                diversificationText = 'Poor diversification';
+                diversificationProgressEl.style.backgroundColor = 'var(--danger)';
+            }
+            
+            diversificationTextEl.textContent = diversificationText;
+        }
+        
+        // Check for special milestones
+        function checkMilestones() {
+            // First investment milestone
+            if (gameState.portfolio.length === 1 && gameState.year === 2) {
+                addEvent({
+                    type: 'positive',
+                    text: 'You\'ve made your first investment! Keep building your portfolio with different asset types.'
+                });
+            }
+            
+            // Diversification milestone
+            const categories = new Set(gameState.portfolio.map(asset => {
+                const assetType = assetTypes.find(a => a.id === asset.id);
+                return assetType.category;
+            }));
+            
+            if (categories.size >= 3 && !gameState.events.some(e => e.text.includes('diversified portfolio'))) {
+                addEvent({
+                    type: 'positive',
+                    text: 'Congratulations! You now have a diversified portfolio across multiple asset categories.'
+                });
+            }
+            
+            // Growth milestone
+            const growthPercent = ((gameState.totalValue - gameState.initialValue) / gameState.initialValue) * 100;
+            if (growthPercent >= 20 && !gameState.events.some(e => e.text.includes('20%'))) {
+                addEvent({
+                    type: 'positive',
+                    text: 'Great job! Your portfolio has grown by over 20% from your initial investment.'
+                });
+            }
+        }
+        
+        // Add an event to the events list
+        function addEvent(event) {
+            gameState.events.push(event);
+            
+            const eventEl = document.createElement('div');
+            eventEl.className = `event event-${event.type}`;
+            eventEl.textContent = event.text;
+            
+            eventsListEl.prepend(eventEl);
+            
+            // Limit the number of visible events
+            if (eventsListEl.children.length > 10) {
+                eventsListEl.removeChild(eventsListEl.lastChild);
+            }
+        }
+        
+        // Utility: Format currency
+        function formatCurrency(amount) {
+            return '$' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        
+        // Utility: Get random number in range
+        function getRandomNumber(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+        
+        // Utility: Capitalize first letter
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+        
+        // Start the game
+        initGame();
+    </script>
+</body>
+</html>
+
